@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LM Office & Mall - Caucaia</title>
+    <style>
+      /* Reset e Base */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* ==================== HEADER ==================== */
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        padding: 15px 0;
+      }
+
+      .header .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo img {
+        height: 50px;
+        width: auto;
+      }
+
+      .nav {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+      }
+
+      .nav a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 600;
+        font-size: 14px;
+        transition: color 0.3s ease;
+        position: relative;
+      }
+
+      .nav a::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #003da5;
+        transition: width 0.3s ease;
+      }
+
+      .nav a:hover::after {
+        width: 100%;
+      }
+
+      .nav a:hover {
+        color: #003da5;
+      }
+
+      /* Mobile Menu Button */
+      .mobile-menu-btn {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+      }
+
+      .mobile-menu-btn span {
+        width: 25px;
+        height: 3px;
+        background: #333;
+        border-radius: 3px;
+        transition: 0.3s;
+      }
+
+      /* ==================== HERO ==================== */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, #001f54 0%, #003da5 100%);
+        padding-top: 80px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        width: 100%;
+      }
+
+      .hero-content {
+        flex: 1;
+        z-index: 2;
+      }
+
+      .hero-text {
+        color: white;
+      }
+
+      .hero-text h2 {
+        font-size: 42px;
+        line-height: 1.2;
+        margin-bottom: 25px;
+        font-weight: 400;
+      }
+
+      .hero-text h2 strong {
+        font-weight: 800;
+      }
+
+      .hero-text p {
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 35px;
+        opacity: 0.95;
+      }
+
+      .hero-image {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 50%;
+        height: 80%;
+        z-index: 1;
+      }
+
+      .hero-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 20px 0 0 20px;
+      }
+
+      /* ==================== BUTTONS ==================== */
+      .btn-primary {
+        display: inline-block;
+        background: #e31e24;
+        color: white;
+        padding: 16px 40px;
+        border: none;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        box-shadow: 0 4px 15px rgba(227, 30, 36, 0.3);
+      }
+
+      .btn-primary:hover {
+        background: #c41920;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(227, 30, 36, 0.4);
+      }
+
+      .btn-large {
+        padding: 18px 50px;
+        font-size: 15px;
+      }
+
+      /* ==================== ABOUT SECTION ==================== */
+      .about {
+        padding: 100px 0;
+        background: #f8f9fa;
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .about-text h2 {
+        font-size: 38px;
+        line-height: 1.2;
+        margin-bottom: 30px;
+        color: #001f54;
+        font-weight: 400;
+      }
+
+      .about-text h2 strong {
+        font-weight: 800;
+      }
+
+      .features-grid {
+        margin-bottom: 30px;
+      }
+
+      .feature-card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        margin-bottom: 20px;
+      }
+
+      .feature-card h3 {
+        font-size: 14px;
+        font-weight: 800;
+        color: #003da5;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .feature-card p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .about-images {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      .about-img-main,
+      .about-img-secondary {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .about-img-main {
+        grid-column: span 2;
+        height: 300px;
+      }
+
+      /* ==================== STRUCTURE SECTION ==================== */
+      .structure {
+        padding: 100px 0;
+        background: white;
+      }
+
+      .structure h2 {
+        font-size: 42px;
+        line-height: 1.2;
+        margin-bottom: 15px;
+        color: #001f54;
+        font-weight: 400;
+      }
+
+      .structure h2 strong {
+        font-weight: 800;
+      }
+
+      .structure-subtitle {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 50px;
+      }
+
+      .structure-subtitle strong {
+        color: #003da5;
+      }
+
+      .structure-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .structure-card-image {
+        grid-column: span 2;
+        grid-row: span 2;
+        border-radius: 15px;
+        overflow: hidden;
+      }
+
+      .structure-card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .structure-feature {
+        padding: 30px 20px;
+        border-radius: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        min-height: 120px;
+      }
+
+      .structure-feature.blue {
+        background: #003da5;
+        color: white;
+      }
+
+      .structure-feature.white {
+        background: #f0f4f8;
+        color: #001f54;
+      }
+
+      .structure-feature h3 {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 5px;
+      }
+
+      .structure-feature p {
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      .structure-feature p strong {
+        font-weight: 700;
+      }
+
+      /* ==================== LOCATION SECTION ==================== */
+      .location {
+        padding: 100px 0;
+        background: #001f54;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .location-content {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .location-images {
+        position: relative;
+        height: 450px;
+      }
+
+      .location-img-large {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 85%;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        z-index: 1;
+      }
+
+      .location-img-small {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        z-index: 2;
+        border: 4px solid #001f54;
+      }
+
+      .location-text h2 {
+        font-size: 48px;
+        line-height: 1.1;
+        margin-bottom: 25px;
+        font-weight: 400;
+      }
+
+      .location-text h2 strong {
+        font-weight: 800;
+        color: white;
+      }
+
+      .location-highlight {
+        font-size: 20px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .location-icon {
+        background: white;
+        color: #001f54;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      }
+
+      .location-description {
+        font-size: 16px;
+        line-height: 1.7;
+        opacity: 0.95;
+        margin-bottom: 25px;
+      }
+
+      .location-address {
+        font-size: 14px;
+        opacity: 0.9;
+        margin-top: 20px;
+      }
+
+      /* ==================== POTENTIAL SECTION ==================== */
+      .potential {
+        padding: 100px 0;
+        background: #f8f9fa;
+        text-align: center;
+      }
+
+      .potential h2 {
+        font-size: 42px;
+        line-height: 1.2;
+        margin-bottom: 50px;
+        color: #001f54;
+        font-weight: 400;
+      }
+
+      .potential h2 strong {
+        font-weight: 800;
+      }
+
+      .potential-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        margin-bottom: 50px;
+      }
+
+      .potential-card {
+        background: white;
+        padding: 30px 25px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        text-align: left;
+        transition: transform 0.3s ease;
+      }
+
+      .potential-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .potential-card h3 {
+        font-size: 16px;
+        font-weight: 800;
+        color: #003da5;
+        margin-bottom: 15px;
+        line-height: 1.3;
+      }
+
+      .potential-card p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.6;
+      }
+
+      /* ==================== DETAILS SECTION ==================== */
+      .details {
+        padding: 100px 0;
+        background: white;
+      }
+
+      .details h2 {
+        font-size: 42px;
+        line-height: 1.2;
+        margin-bottom: 50px;
+        color: #001f54;
+        font-weight: 400;
+        text-align: center;
+      }
+
+      .details h2 strong {
+        font-weight: 800;
+      }
+
+      .details-images {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 20px;
+      }
+
+      .details-img-main {
+        grid-row: span 2;
+        width: 100%;
+        height: 100%;
+        min-height: 400px;
+        object-fit: cover;
+        border-radius: 15px;
+      }
+
+      .details-img-floor,
+      .details-img-side {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        border-radius: 15px;
+      }
+
+      /* ==================== TECHNICAL SHEET SECTION ==================== */
+      .technical-sheet {
+        padding: 80px 0;
+        background: #f0f4f8;
+      }
+
+      .sheet-content {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .sheet-info h2 {
+        font-size: 36px;
+        margin-bottom: 30px;
+        color: #001f54;
+        font-weight: 400;
+      }
+
+      .sheet-info h2 strong {
+        font-weight: 800;
+      }
+
+      .sheet-info ul {
+        list-style: none;
+      }
+
+      .sheet-info li {
+        padding: 12px 0;
+        font-size: 15px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .sheet-info li strong {
+        color: #003da5;
+      }
+
+      .sheet-logo {
+        text-align: center;
+      }
+
+      .sheet-logo img {
+        max-width: 200px;
+        height: auto;
+      }
+
+      /* ==================== CTA SECTION ==================== */
+      .cta {
+        padding: 100px 0;
+        background: linear-gradient(135deg, #003da5 0%, #001f54 100%);
+        color: white;
+        text-align: center;
+      }
+
+      .cta h2 {
+        font-size: 36px;
+        margin-bottom: 20px;
+        font-weight: 400;
+      }
+
+      .cta h2 strong {
+        font-weight: 800;
+      }
+
+      .cta p {
+        font-size: 18px;
+        margin-bottom: 35px;
+        opacity: 0.95;
+      }
+
+      /* ==================== FOOTER ==================== */
+      .footer {
+        background: #4a4a4a;
+        color: white;
+        padding: 50px 20px;
+      }
+
+      .footer-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .footer-left {
+        padding-right: 20px;
+      }
+
+      .footer-title {
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 18px;
+        color: white;
+      }
+
+      .footer-text {
+        font-size: 12px;
+        line-height: 1.5;
+        margin-bottom: 12px;
+        opacity: 0.95;
+        color: white;
+      }
+
+      .footer-text strong {
+        font-weight: 700;
+      }
+
+      .footer-logo-box {
+        background: white;
+        padding: 20px 30px;
+        border-radius: 12px;
+        display: inline-block;
+      }
+
+      .footer-logo-box img {
+        max-width: 220px;
+        height: auto;
+        display: block;
+      }
+
+      .footer-photo-box {
+        margin: 18px 0;
+      }
+
+      .footer-team-photo {
+        max-width: 180px;
+        height: auto;
+        border-radius: 10px;
+        display: block;
+      }
+
+      .footer-address {
+        font-size: 11px;
+        line-height: 1.5;
+        margin-bottom: 12px;
+        opacity: 0.9;
+      }
+
+      .footer-social {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .social-icon {
+        width: 36px;
+        height: 36px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .social-icon:hover {
+        background: #e31e24;
+        transform: translateY(-3px);
+      }
+
+      .footer-right {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .footer-right .footer-logo-box {
+        padding: 25px 35px;
+      }
+
+      .footer-right .footer-logo-box img {
+        max-width: 250px;
+      }
+
+      /* ==================== RESPONSIVE ==================== */
+      @media (max-width: 1024px) {
+        .hero .container {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-image {
+          position: relative;
+          width: 100%;
+          height: 400px;
+          transform: none;
+          top: auto;
+          margin-top: 40px;
+        }
+
+        .hero-image img {
+          border-radius: 20px;
+        }
+
+        .about-content {
+          grid-template-columns: 1fr;
+        }
+
+        .structure-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .structure-card-image {
+          grid-column: span 2;
+          height: 300px;
+        }
+
+        .location-content {
+          grid-template-columns: 1fr;
+        }
+
+        .location-images {
+          height: 350px;
+        }
+
+        .location-img-large {
+          width: 90%;
+          height: 280px;
+        }
+
+        .location-img-small {
+          width: 150px;
+          height: 150px;
+        }
+
+        .location-text h2 {
+          font-size: 36px;
+        }
+
+        .potential-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .details-images {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .details-img-main {
+          grid-column: span 2;
+          min-height: 300px;
+        }
+
+        .sheet-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: white;
+          flex-direction: column;
+          padding: 20px;
+          box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav.active {
+          display: flex;
+        }
+
+        .mobile-menu-btn {
+          display: flex;
+        }
+
+        .hero {
+          padding-top: 100px;
+          min-height: auto;
+          padding-bottom: 60px;
+        }
+
+        .hero-text h2 {
+          font-size: 28px;
+        }
+
+        .hero-text p {
+          font-size: 16px;
+        }
+
+        .hero-image {
+          height: 300px;
+        }
+
+        .about,
+        .structure,
+        .location,
+        .potential,
+        .details,
+        .cta {
+          padding: 60px 0;
+        }
+
+        .about-text h2,
+        .structure h2,
+        .location-text h2,
+        .potential h2,
+        .details h2,
+        .cta h2 {
+          font-size: 28px;
+        }
+
+        .about-images {
+          grid-template-columns: 1fr;
+        }
+
+        .about-img-main {
+          grid-column: span 1;
+        }
+
+        .structure-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .structure-card-image {
+          grid-column: span 1;
+          height: 250px;
+        }
+
+        .potential-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .details-images {
+          grid-template-columns: 1fr;
+        }
+
+        .details-img-main {
+          grid-column: span 1;
+          grid-row: span 1;
+          min-height: 250px;
+        }
+
+        .details-img-floor,
+        .details-img-side {
+          height: 200px;
+        }
+
+        .footer-container {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .footer-left {
+          padding-right: 0;
+        }
+
+        .footer-right {
+          justify-content: center;
+          order: -1;
+        }
+
+        .footer-right .footer-logo-box {
+          padding: 20px 25px;
+        }
+
+        .footer-right .footer-logo-box img {
+          max-width: 200px;
+        }
+
+        .footer-photo-box {
+          display: flex;
+          justify-content: center;
+        }
+
+        .footer-team-photo {
+          max-width: 160px;
+        }
+
+        .footer-social {
+          justify-content: center;
+        }
+
+        .footer-logo-box {
+          margin: 18px auto;
+        }
+
+        .btn-primary {
+          padding: 14px 30px;
+          font-size: 13px;
+        }
+
+        .btn-large {
+          padding: 16px 35px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .logo img {
+          height: 40px;
+        }
+
+        .hero-text h2 {
+          font-size: 24px;
+        }
+
+        .about-text h2,
+        .structure h2,
+        .location-text h2,
+        .potential h2,
+        .details h2,
+        .cta h2 {
+          font-size: 24px;
+        }
+
+        .sheet-info h2 {
+          font-size: 28px;
+        }
+
+        .footer-title {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <img src="lmlogo.png" alt="LM Office & Mall" />
+        </div>
+        <nav class="nav">
+          <a href="#sobre">Sobre</a>
+          <a href="#estrutura">Estrutura</a>
+          <a href="#localizacao">Localização</a>
+        </nav>
+        <button class="mobile-menu-btn" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="container">
+          <div class="hero-text">
+            <h2>
+              Um <strong>novo polo</strong> de<br /><strong>negócios e visibilidade</strong><br />em Caucaia
+            </h2>
+            <p>
+              Salas e lojas comerciais<br />com
+              <strong>arquitetura moderna</strong><br />e
+              <strong>infraestrutura completa</strong><br />no coração da cidade.
+            </p>
+            <a class="btn-primary btn-large"
+              href="https://contato.seuimovel.com.br/lmmallcaucaia-site"
+              target="_blank"
+              rel="noopener noreferrer">
+              ÚLTIMAS UNIDADES DISPONÍVEIS
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="1.png" alt="LM Office & Mall - Fachada" />
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="about">
+      <div class="container">
+        <div class="about-content">
+          <div class="about-text">
+            <h2>
+              O <strong>LM Office & Mall</strong><br />transforma o jeito de<br />empreender em Caucaia
+            </h2>
+            <div class="features-grid">
+              <div class="feature-card">
+                <h3>CONFORTO ARQUITETÔNICO CONTEMPORÂNEO</h3>
+                <p>
+                  Salas comerciais e escritórios no LM Office & Mall são espaços
+                  modernos, com acabamento de alto padrão e infraestrutura
+                  completa para o seu negócio.
+                </p>
+              </div>
+            </div>
+            <a class="btn-primary btn-large"
+              href="https://contato.seuimovel.com.br/lmmallcaucaia-site"
+              target="_blank"
+              rel="noopener noreferrer">
+              ÚLTIMAS UNIDADES DISPONÍVEIS
+            </a>
+          </div>
+          <div class="about-images">
+            <img src="3.png" alt="Vista do empreendimento" class="about-img-main" />
+            <img src="2.png" alt="Entrada do empreendimento" class="about-img-secondary" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Structure Section -->
+    <section id="estrutura" class="structure">
+      <div class="container">
+        <h2>Estrutura &<br /><strong>Diferenciais</strong></h2>
+        <p class="structure-subtitle">
+          Estrutura completa para<br /><strong>impulsionar</strong> seu negócio.
+        </p>
+        <div class="structure-grid">
+          <div class="structure-card-image">
+            <img src="4.png" alt="Fachada moderna" />
+          </div>
+          <div class="structure-feature blue">
+            <h3>+6.000m²</h3>
+            <p>de área<br />construída</p>
+          </div>
+          <div class="structure-feature white">
+            <p><strong>Acessibilidade<br />total</strong></p>
+          </div>
+          <div class="structure-feature white">
+            <p><strong>6 pavimentos</strong></p>
+          </div>
+          <div class="structure-feature blue">
+            <p><strong>Elevadores</strong></p>
+          </div>
+          <div class="structure-feature blue">
+            <p><strong>100 vagas de<br />estacionamento</strong></p>
+          </div>
+          <div class="structure-feature white">
+            <p><strong>Mix de lojas</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="localizacao" class="location">
+      <div class="container">
+        <div class="location-content">
+          <div class="location-images">
+            <img src="6.png" alt="Vista aérea de Caucaia" class="location-img-large" />
+            <img src="5.png" alt="Caucaia" class="location-img-small" />
+          </div>
+          <div class="location-text">
+            <h2><strong>Localização</strong><br />estratégica</h2>
+            <p class="location-highlight"><span class="location-icon">📍</span> No <strong>centro</strong> de Caucaia, próximo a tudo!</p>
+            <p class="location-description">
+              Localizado em uma das regiões que mais crescem no entorno de Fortaleza, o LM Mall oferece conexão direta com o Complexo Industrial e Portuário do Pecém, além de estar cercado por comércios, serviços e vias urbanas requalificadas.
+            </p>
+            <p class="location-address">
+              <strong>R. Rua 15 de Novembro, 929 - Centro,<br />Caucaia - CE</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Economic Potential Section -->
+    <section class="potential">
+      <div class="container">
+        <h2>Potencial <strong>Econômico</strong></h2>
+        <div class="potential-grid">
+          <div class="potential-card">
+            <h3>Polo Industrial e Portuário de Caucaia</h3>
+            <p>Caucaia possui um dos maiores polos industriais do Ceará, com empresas de diversos setores.</p>
+          </div>
+          <div class="potential-card">
+            <h3>2º MAIOR PIB do Ceará</h3>
+            <p>Caucaia é a segunda cidade com maior PIB do estado, demonstrando forte potencial econômico.</p>
+          </div>
+          <div class="potential-card">
+            <h3>Crescimento Urbano Acelerado</h3>
+            <p>A cidade vem crescendo rapidamente, com novos empreendimentos e infraestrutura em desenvolvimento.</p>
+          </div>
+          <div class="potential-card">
+            <h3>Alta Circulação de Pessoas</h3>
+            <p>Localização estratégica garante alto fluxo de pessoas e potenciais clientes para seu negócio.</p>
+          </div>
+        </div>
+        <a class="btn-primary btn-large"
+          href="https://contato.seuimovel.com.br/lmmallcaucaia-site"
+          target="_blank"
+          rel="noopener noreferrer">
+          QUERO MAIS INFORMAÇÕES
+        </a>
+      </div>
+    </section>
+
+    <!-- Details Section -->
+    <section class="details">
+      <div class="container">
+        <h2>Conheça cada detalhe<br />do <strong>empreendimento</strong></h2>
+        <div class="details-content">
+          <div class="details-images">
+            <img src="7.png" alt="Vista do prédio" class="details-img-main" />
+            <img src="8.png" alt="Planta baixa" class="details-img-floor" />
+            <img src="9.png" alt="Garagem" class="details-img-side" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Sheet Section -->
+    <section class="technical-sheet">
+      <div class="container">
+        <div class="sheet-content">
+          <div class="sheet-info">
+            <h2>Ficha <strong>técnica</strong></h2>
+            <ul>
+              <li><strong>Proprietário:</strong> Lima Moreira Empreendimentos Imobiliários</li>
+              <li><strong>Localização:</strong> Rua 15 de Novembro, 529 - Centro, Caucaia - CE</li>
+              <li><strong>Área construída:</strong> 6.770,84 m²</li>
+              <li><strong>Lojas:</strong> 5 unidades</li>
+              <li><strong>Salas comerciais:</strong> 48 unidades</li>
+              <li><strong>Projeto:</strong> RI Arquitetura (Ricardo Braga e Alisson Fontenelle)</li>
+            </ul>
+          </div>
+          <div class="sheet-logo">
+            <img src="10.png" alt="LM Office & Mall" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contato" class="cta">
+      <div class="container">
+        <h2>INVISTA EM UM ENDEREÇO <strong>COM FUTURO.</strong></h2>
+        <p>Fale com nossa equipe e descubra as condições<br />exclusivas de lançamento.</p>
+        <a class="btn-primary btn-large"
+          href="https://contato.seuimovel.com.br/lmmallcaucaia-site"
+          target="_blank"
+          rel="noopener noreferrer">
+          ÚLTIMAS UNIDADES DISPONÍVEIS
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer RE/MAX Style -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-left">
+          <h3 class="footer-title">RE/MAX Seu Imóvel</h3>
+          <p class="footer-text">
+            Escolha seu imóvel e tenha a segurança<br />
+            de um acompanhamento completo da<br />
+            nossa <strong>time experiente</strong>, com anos de<br />
+            mercado.
+          </p>
+          <p class="footer-text">
+            Aqui, você conta com a expertise local<br />
+            e a estrutura global da<br />
+            RE/MAX, a maior rede imobiliária do<br />
+            mundo.
+          </p>
+          <p class="footer-text">
+            <strong>Seu sucesso é a nossa missão.</strong><br />
+            Conquiste seu novo lar com quem<br />
+            entende de verdade!
+          </p>
+          <div class="footer-photo-box">
+            <img src="12.png" alt="Equipe RE/MAX" class="footer-team-photo" />
+          </div>
+          <p class="footer-address">
+            Av Washington Soares, 8666b, Messejana,<br />
+            Fortaleza - Ceará
+          </p>
+          <div class="footer-social">
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="WhatsApp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-right">
+          <div class="footer-logo-box">
+            <img src="11.png" alt="RE/MAX Seu Imóvel" />
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile Menu Toggle
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+      const nav = document.querySelector('.nav');
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+          nav.classList.toggle('active');
+          mobileMenuBtn.classList.toggle('active');
+        });
+      }
+
+      // Smooth Scroll for Navigation Links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            nav.classList.remove('active');
+            mobileMenuBtn.classList.remove('active');
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // Header Background on Scroll
+      const header = document.querySelector('.header');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+          header.style.background = 'rgba(255, 255, 255, 0.98)';
+          header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.15)';
+        } else {
+          header.style.background = 'white';
+          header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+        }
+      });
+
+      // Animate Elements on Scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('section').forEach(section => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(30px)';
+        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(section);
+      });
+
+      // Make hero and header visible immediately
+      const hero = document.querySelector('.hero');
+      if (hero) {
+        hero.style.opacity = '1';
+        hero.style.transform = 'translateY(0)';
+      }
+
+      if (header) {
+        header.style.opacity = '1';
+        header.style.transform = 'translateY(0)';
+      }
+    </script>
+  </body>
+</html>
